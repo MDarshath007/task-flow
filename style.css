@@ -108,3 +108,23 @@ button {
     text-decoration: line-through;
     color: #888;
 }
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    background: #e5e7eb;
+    color: #333;
+}
+
+.filter-btn.active {
+    background: #2563eb;
+    color: white;
+}
+
+.filter-btn:hover {
+    opacity: 0.85;
+}
