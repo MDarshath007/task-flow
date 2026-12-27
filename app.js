@@ -1,3 +1,4 @@
+
 const taskInput = document.getElementById("taskInput");
 const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
@@ -12,12 +13,26 @@ function addTask() {
 
     const li = document.createElement("li");
 
-    li.textContent = taskText;
+    // Task text
+    const span = document.createElement("span");
+    span.textContent = taskText;
 
-    // Complete task when clicked
-    li.addEventListener("click", function () {
+    // Complete task
+    span.addEventListener("click", function () {
         li.classList.toggle("completed");
     });
+
+    // Delete button
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.classList.add("delete-btn");
+
+    deleteBtn.addEventListener("click", function () {
+        li.remove();
+    });
+
+    li.appendChild(span);
+    li.appendChild(deleteBtn);
 
     taskList.appendChild(li);
 

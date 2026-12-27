@@ -82,3 +82,29 @@ button {
     color: #888;
     opacity: 0.7;
 }
+
+#taskList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#taskList li span {
+    cursor: pointer;
+    flex: 1;
+}
+
+.delete-btn {
+    background: #dc2626;
+    padding: 8px 12px;
+    margin-left: 10px;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+#taskList li.completed span {
+    text-decoration: line-through;
+    color: #888;
+}
