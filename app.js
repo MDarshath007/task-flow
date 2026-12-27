@@ -1,9 +1,7 @@
-// Get HTML elements
 const taskInput = document.getElementById("taskInput");
 const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
 
-// Add task function
 function addTask() {
     const taskText = taskInput.value.trim();
 
@@ -12,19 +10,18 @@ function addTask() {
         return;
     }
 
-    // Create a new list item
     const li = document.createElement("li");
 
     li.textContent = taskText;
 
-    // Add task to the list
+    // Complete task when clicked
+    li.addEventListener("click", function () {
+        li.classList.toggle("completed");
+    });
+
     taskList.appendChild(li);
 
-    // Clear input
     taskInput.value = "";
 }
 
-// Button click event
 addTaskBtn.addEventListener("click", addTask);
-
-console.log("Add Task feature loaded!");
